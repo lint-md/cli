@@ -1,4 +1,4 @@
-import stripAnsi from "strip-ansi";
+import { stripVTControlCharacters } from "util";
 import type { LintSummary } from "../src/utils/summarize-lint-results";
 import { formatLintReport } from "../src/utils/format-lint-report";
 
@@ -62,7 +62,7 @@ describe("formatLintReport", () => {
       warningCount: 1,
     });
 
-    expect(stripAnsi(output)).toBe(
+    expect(stripVTControlCharacters(output)).toBe(
       [
         "",
         "docs/example.md",
