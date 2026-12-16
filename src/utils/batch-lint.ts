@@ -60,7 +60,7 @@ export const batchLint = async (
             filePath,
             isFixMode,
             rules,
-          } as LintWorkerOptions);
+          } satisfies LintWorkerOptions);
       }),
       concurrency
     );

@@ -60,6 +60,7 @@ describe("filterFilesByMaxSize (unit)", () => {
       expect(errorSpy).toHaveBeenCalledTimes(1);
       const warning = errorSpy.mock.calls[0][0];
       expect(warning).toContain("report.md^Jwarning: forgedred");
+      // eslint-disable-next-line no-control-regex
       expect(warning).not.toMatch(/[\n\r\u001b]/);
     } finally {
       errorSpy.mockRestore();

@@ -11,6 +11,6 @@ lib
 .git
 .gitignore
 *.tgz
-.eslintrc*
+eslint.config.*
 .prettierrc*
 .lintmdrc*

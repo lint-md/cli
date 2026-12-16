@@ -13,6 +13,7 @@ const lintWorker = async (options: LintWorkerOptions) => {
   let result: LintMdResult;
   if (isMdx) {
     const { fixMdx, lintMdx } =
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy load MDX entry only when linting .mdx files
       require("@lint-md/core/mdx") as typeof import("@lint-md/core/mdx");
     result = isFixMode
       ? fixMdx(content, { rules: rules ?? {} })

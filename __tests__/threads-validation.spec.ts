@@ -19,9 +19,10 @@ describe("--threads validation across CLI paths", () => {
         }
       );
       throw new Error("should have thrown");
-    } catch (e: any) {
-      expect(e.status).toBe(1);
-      expect(e.stderr).toContain(
+    } catch (e: unknown) {
+      const error = e as { status?: number | null; stderr?: string };
+      expect(error.status).toBe(1);
+      expect(error.stderr).toContain(
         "[lint-md] --threads cannot be used with --stdin."
       );
     }
@@ -38,9 +39,10 @@ describe("--threads validation across CLI paths", () => {
         }
       );
       throw new Error("should have thrown");
-    } catch (e: any) {
-      expect(e.status).toBe(1);
-      expect(e.stderr).toContain("--threads must be a positive integer");
+    } catch (e: unknown) {
+      const error = e as { status?: number | null; stderr?: string };
+      expect(error.status).toBe(1);
+      expect(error.stderr).toContain("--threads must be a positive integer");
     }
   });
 
@@ -56,9 +58,10 @@ describe("--threads validation across CLI paths", () => {
         }
       );
       throw new Error("should have thrown");
-    } catch (e: any) {
-      expect(e.status).toBe(1);
-      expect(e.stderr).toContain(
+    } catch (e: unknown) {
+      const error = e as { status?: number | null; stderr?: string };
+      expect(error.status).toBe(1);
+      expect(error.stderr).toContain(
         "[lint-md] --threads cannot be used with --stdin."
       );
     }

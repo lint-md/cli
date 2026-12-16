@@ -65,7 +65,7 @@ describe("lintWorker executionErrors passthrough", () => {
       },
       fixedResult: null,
       executionErrors,
-    } as any);
+    } as unknown as ReturnType<typeof lintMarkdown>);
 
     const result = await lintWorker({
       filePath: file,
@@ -90,7 +90,7 @@ describe("lintWorker executionErrors passthrough", () => {
         fixableWarningCount: 0,
       },
       fixedResult: null,
-    } as any);
+    } as unknown as ReturnType<typeof lintMarkdown>);
 
     const result = await lintWorker({
       filePath: file,
@@ -117,7 +117,7 @@ describe("lintWorker executionErrors passthrough", () => {
       },
       fixedResult: { result: "甲 [链接](https://example.com) 乙\n" },
       executionErrors: [],
-    } as any);
+    } as unknown as ReturnType<typeof fixMarkdown>);
 
     await lintWorker({ filePath: file, rules, isFixMode: true });
 
@@ -149,7 +149,7 @@ describe("lintWorker executionErrors passthrough", () => {
       },
       fixedResult: { result: "# New\n", notAppliedFixes: [] },
       executionErrors: [],
-    } as any);
+    } as unknown as ReturnType<typeof fixMarkdown>);
 
     const result = await lintWorker({
       filePath: file,
@@ -181,7 +181,7 @@ describe("lintWorker executionErrors passthrough", () => {
       },
       fixedResult: { result: "# Same\n", notAppliedFixes: [] },
       executionErrors: [],
-    } as any);
+    } as unknown as ReturnType<typeof fixMarkdown>);
 
     const result = await lintWorker({
       filePath: file,
@@ -215,7 +215,7 @@ describe("lintWorker executionErrors passthrough", () => {
       },
       fixedResult: { result: "<Card>正文 English 内容。</Card>\n" },
       executionErrors: [],
-    } as any);
+    } as unknown as ReturnType<typeof fixMdx>);
 
     const result = await lintWorker({ filePath: file, rules, isFixMode: true });
 
@@ -246,7 +246,7 @@ describe("lintWorker executionErrors passthrough", () => {
       },
       fixedResult: { result: source },
       executionErrors: [],
-    } as any);
+    } as unknown as ReturnType<typeof fixMdx>);
 
     const result = await lintWorker({
       filePath: file,
@@ -273,7 +273,7 @@ describe("lintWorker executionErrors passthrough", () => {
         fixableWarningCount: 0,
       },
       fixedResult: null,
-    } as any);
+    } as unknown as ReturnType<typeof lintMdx>);
 
     await lintWorker({ filePath: file, rules: {}, isFixMode: false });
 
@@ -296,7 +296,7 @@ describe("lintWorker executionErrors passthrough", () => {
         fixableWarningCount: 0,
       },
       fixedResult: null,
-    } as any);
+    } as unknown as ReturnType<typeof lintMarkdown>);
 
     const result = await lintWorker({
       filePath: file,

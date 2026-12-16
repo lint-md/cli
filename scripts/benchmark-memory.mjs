@@ -1,18 +1,16 @@
 #!/usr/bin/env node
 
-import { spawnSync } from 'child_process';
-import {
-  existsSync,
-  mkdtempSync,
-  rmSync,
-  writeFileSync,
-} from 'fs';
-import { tmpdir } from 'os';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { spawnSync } from "child_process";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
+import path from "path";
+import { fileURLToPath } from "url";
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const timeCommand = '/usr/bin/time';
+const rootDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  ".."
+);
+const timeCommand = "/usr/bin/time";
 
 const usage = `Usage: node scripts/benchmark-memory.mjs [options]
 
@@ -38,8 +36,8 @@ const parsePositiveInteger = (value, option) => {
 };
 
 const parseThreads = (value, option) => {
-  if (value === 'auto') {
-    return 'auto';
+  if (value === "auto") {
+    return "auto";
   }
   return parsePositiveInteger(value, option);
 };
@@ -56,12 +54,12 @@ const parseArgs = (args) => {
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
 
-    if (arg === '-h' || arg === '--help') {
+    if (arg === "-h" || arg === "--help") {
       console.log(usage);
       process.exit(0);
     }
 
-    if (arg === '--fix') {
+    if (arg === "--fix") {
       options.fix = true;
       continue;
     }
@@ -71,19 +69,15 @@ const parseArgs = (args) => {
       throw new Error(`Missing value for ${arg}`);
     }
 
-    if (arg === '--files') {
+    if (arg === "--files") {
       options.files = parsePositiveInteger(value, arg);
-    }
-    else if (arg === '--bytes-per-file') {
+    } else if (arg === "--bytes-per-file") {
       options.bytesPerFile = parsePositiveInteger(value, arg);
-    }
-    else if (arg === '--threads') {
+    } else if (arg === "--threads") {
       options.threads = parseThreads(value, arg);
-    }
-    else if (arg === '--runs') {
+    } else if (arg === "--runs") {
       options.runs = parsePositiveInteger(value, arg);
-    }
-    else {
+    } else {
       throw new Error(`Unknown option: ${arg}`);
     }
 
@@ -93,24 +87,24 @@ const parseArgs = (args) => {
   return options;
 };
 
-if (process.platform !== 'linux') {
+if (process.platform !== "linux") {
   throw new Error(
-    `Unsupported platform: ${process.platform}. `
-    + 'This benchmark currently requires GNU time on Linux.'
+    `Unsupported platform: ${process.platform}. ` +
+      "This benchmark currently requires GNU time on Linux."
   );
 }
 
 if (!existsSync(timeCommand)) {
-  throw new Error('GNU /usr/bin/time is required for this Linux benchmark');
+  throw new Error("GNU /usr/bin/time is required for this Linux benchmark");
 }
 
 const options = parseArgs(process.argv.slice(2));
-const fixtureDir = mkdtempSync(path.join(tmpdir(), 'lint-md-memory-'));
+const fixtureDir = mkdtempSync(path.join(tmpdir(), "lint-md-memory-"));
 
 try {
-  const prefix = '# Title\n\n';
+  const prefix = "# Title\n\n";
   const bodyLength = Math.max(options.bytesPerFile - prefix.length - 1, 0);
-  const body = 'word '.repeat(Math.ceil(bodyLength / 5)).slice(0, bodyLength);
+  const body = "word ".repeat(Math.ceil(bodyLength / 5)).slice(0, bodyLength);
   const content = `${prefix}${body}\n`;
   const filePaths = [];
 
@@ -120,22 +114,17 @@ try {
     filePaths.push(filePath);
   }
 
-  const cli = path.join(rootDir, 'lib/src/lint-md.js');
+  const cli = path.join(rootDir, "lib/src/lint-md.js");
   if (!existsSync(cli)) {
     throw new Error(
       `Built CLI not found at ${cli}. Run \`npm run build\` first.`
     );
   }
 
-  const cliArgs = [
-    process.execPath,
-    cli,
-    '--threads',
-    String(options.threads),
-  ];
+  const cliArgs = [process.execPath, cli, "--threads", String(options.threads)];
 
   if (options.fix) {
-    cliArgs.push('--fix');
+    cliArgs.push("--fix");
   }
 
   cliArgs.push(...filePaths);
@@ -150,15 +139,15 @@ try {
   };
   const measurements = [];
 
-  console.log(JSON.stringify({ type: 'config', ...benchmarkConfig }));
+  console.log(JSON.stringify({ type: "config", ...benchmarkConfig }));
 
   for (let run = 1; run <= options.runs; run += 1) {
     const result = spawnSync(timeCommand, cliArgs, {
       cwd: rootDir,
-      encoding: 'utf8',
+      encoding: "utf8",
       env: {
         ...process.env,
-        LC_ALL: 'C',
+        LC_ALL: "C",
       },
       maxBuffer: 10 * 1024 * 1024,
     });
@@ -175,12 +164,13 @@ try {
       break;
     }
 
-    const rssMatch = result.stderr.match(
-      /Maximum resident set size \(kbytes\): (\d+)/
-    ) || result.stderr.match(/(\d+)maxresident\)k/);
-    const elapsedMatch = result.stderr.match(
-      /Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): ([\d:.]+)/
-    ) || result.stderr.match(/([\d:.]+)elapsed/);
+    const rssMatch =
+      result.stderr.match(/Maximum resident set size \(kbytes\): (\d+)/) ||
+      result.stderr.match(/(\d+)maxresident\)k/);
+    const elapsedMatch =
+      result.stderr.match(
+        /Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): ([\d:.]+)/
+      ) || result.stderr.match(/([\d:.]+)elapsed/);
 
     measurements.push({
       run,
@@ -189,12 +179,13 @@ try {
     });
   }
 
-  console.log(JSON.stringify({
-    type: 'summary',
-    ...benchmarkConfig,
-    measurements,
-  }));
-}
-finally {
+  console.log(
+    JSON.stringify({
+      type: "summary",
+      ...benchmarkConfig,
+      measurements,
+    })
+  );
+} finally {
   rmSync(fixtureDir, { recursive: true, force: true });
 }

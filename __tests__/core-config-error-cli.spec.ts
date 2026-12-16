@@ -36,10 +36,11 @@ describe("core rule configuration errors", () => {
         stdio: ["pipe", "pipe", "pipe"],
       });
       throw new Error("CLI should exit with status 1");
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const execError = error as { status?: number | null; stderr?: string };
       return {
-        status: error.status,
-        stderr: error.stderr ?? "",
+        status: execError.status,
+        stderr: execError.stderr ?? "",
       };
     }
   };
