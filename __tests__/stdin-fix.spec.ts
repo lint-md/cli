@@ -1,4 +1,4 @@
-import { execFileSync } from "child_process";
+import { execFileSync, spawnSync } from "child_process";
 import * as path from "path";
 import * as fs from "fs";
 import { lintMarkdown } from "@lint-md/core";
@@ -75,5 +75,24 @@ describe("--stdin --fix output", () => {
     );
 
     expect(stdout).toBe(input);
+  });
+
+  test("--stdin --fix --dev keeps stdout pipe-safe and writes dev info to stderr", () => {
+    const clean = "# Hello\n\nThis is clean.\n";
+
+    const result = spawnSync(
+      process.execPath,
+      [TSX, CLI, "--stdin", "--fix", "--dev"],
+      {
+        input: clean,
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "pipe"],
+      }
+    );
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe(clean);
+    expect(result.stdout).not.toContain("dev -- version:");
+    expect(result.stderr).toContain("dev -- version:");
   });
 });

@@ -1,10 +1,6 @@
 #!/usr/bin/env node
 
 import * as process from "process";
-
-const setExitCode = (code: number): void => {
-  (globalThis as { process?: NodeJS.Process }).process!.exitCode = code;
-};
 import { readFileSync } from "fs";
 import { Command } from "commander";
 import { version } from "../package.json";
@@ -17,6 +13,10 @@ import {
 } from "./utils/configure";
 import type { ThreadCount } from "./types";
 import { sanitizeTerminalText } from "./utils/sanitize-terminal";
+
+const setExitCode = (code: number): void => {
+  (globalThis as { process?: NodeJS.Process }).process!.exitCode = code;
+};
 
 interface CLIOptions {
   fix?: boolean;
@@ -139,7 +139,9 @@ export const createProgram = (): Command => {
       }
 
       if (isDev) {
-        console.log(`dev -- version: ${version}, ${new Date().toString()}`);
+        // Keep stdout pipe-safe in --stdin --fix mode by routing dev logs to stderr.
+        const logDev = stdin && isFixMode ? console.error : console.log;
+        logDev(`dev -- version: ${version}, ${new Date().toString()}`);
       }
 
       const { rules, excludeFiles, extensions } = getLintConfig(config);
