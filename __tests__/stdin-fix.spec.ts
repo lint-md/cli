@@ -107,6 +107,7 @@ describe("--stdin --fix output", () => {
 
     const stdoutChunks: Buffer[] = [];
     const stderrChunks: Buffer[] = [];
+    const stdinErrors: Error[] = [];
     let stderrText = "";
     let resolveReady!: () => void;
     let rejectReady!: (error: Error) => void;
@@ -128,7 +129,7 @@ describe("--stdin --fix output", () => {
       });
     });
 
-    child.stdin.on("error", () => {});
+    child.stdin.on("error", (error) => stdinErrors.push(error));
     child.stdout.on("data", (chunk: Buffer) => stdoutChunks.push(chunk));
     child.stderr.on("data", (chunk: Buffer) => {
       stderrChunks.push(chunk);
@@ -152,6 +153,7 @@ describe("--stdin --fix output", () => {
 
     const exitCode = await exitCodePromise;
 
+    expect(stdinErrors).toEqual([]);
     expect(exitCode).toBe(0);
     expect(Buffer.concat(stderrChunks).toString("utf8")).toContain(
       "dev -- version:"
