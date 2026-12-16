@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import * as process from "process";
-import { readFileSync } from "fs";
+import { buffer } from "stream/consumers";
 import { Command } from "commander";
 import { version } from "../package.json";
 import { CliError, formatCliError } from "./cli/cli-error";
@@ -149,7 +149,7 @@ export const createProgram = (): Command => {
       const maxFileSizeBytes = getMaxFileSizeOption(maxFileSize);
 
       if (stdin) {
-        const content = readFileSync(process.stdin.fd, "utf8");
+        const content = (await buffer(process.stdin)).toString("utf8");
         const outcome = runStdinLint({
           content,
           isDev,

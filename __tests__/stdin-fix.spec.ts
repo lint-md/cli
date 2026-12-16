@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "child_process";
+import { execFileSync, spawn, spawnSync } from "child_process";
 import * as path from "path";
 import * as fs from "fs";
 import { lintMarkdown } from "@lint-md/core";
@@ -94,5 +94,72 @@ describe("--stdin --fix output", () => {
     expect(result.stdout).toBe(clean);
     expect(result.stdout).not.toContain("dev -- version:");
     expect(result.stderr).toContain("dev -- version:");
+  });
+
+  test("reads chunked async stdin across UTF-8 multibyte boundaries", async () => {
+    const child = spawn(
+      process.execPath,
+      [TSX, CLI, "--stdin", "--fix", "--dev"],
+      {
+        stdio: ["pipe", "pipe", "pipe"],
+      }
+    );
+
+    const stdoutChunks: Buffer[] = [];
+    const stderrChunks: Buffer[] = [];
+    const stdinErrors: Error[] = [];
+    let stderrText = "";
+    let resolveReady!: () => void;
+    let rejectReady!: (error: Error) => void;
+    const ready = new Promise<void>((resolve, reject) => {
+      resolveReady = resolve;
+      rejectReady = reject;
+    });
+
+    const exitCodePromise = new Promise<number | null>((resolve, reject) => {
+      child.on("error", (error) => {
+        rejectReady(error);
+        reject(error);
+      });
+      child.on("close", (code) => {
+        rejectReady(
+          new Error(`CLI exited (${String(code)}) before reading stdin`)
+        );
+        resolve(code);
+      });
+    });
+
+    child.stdin.on("error", (error) => stdinErrors.push(error));
+    child.stdout.on("data", (chunk: Buffer) => stdoutChunks.push(chunk));
+    child.stderr.on("data", (chunk: Buffer) => {
+      stderrChunks.push(chunk);
+      stderrText += chunk.toString("utf8");
+      if (stderrText.includes("dev -- version:")) {
+        resolveReady();
+      }
+    });
+
+    // Wait until the CLI has emitted its --dev header right before reading
+    // stdin, ensuring the pipe is still empty when the CLI starts reading.
+    await ready;
+
+    const payload = Buffer.from("中文English测试\n", "utf8");
+    // Split in the middle of the first 3-byte UTF-8 character ("中")
+    child.stdin.write(payload.subarray(0, 2));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    child.stdin.write(payload.subarray(2, 10));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    child.stdin.end(payload.subarray(10));
+
+    const exitCode = await exitCodePromise;
+
+    expect(stdinErrors).toEqual([]);
+    expect(exitCode).toBe(0);
+    expect(Buffer.concat(stderrChunks).toString("utf8")).toContain(
+      "dev -- version:"
+    );
+    expect(Buffer.concat(stdoutChunks).toString("utf8")).toBe(
+      "中文 English 测试\n"
+    );
   });
 });
