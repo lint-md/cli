@@ -1,7 +1,7 @@
+import { stripVTControlCharacters } from "util";
 import { RULE_SEVERITY } from "@lint-md/core";
 import chalk from "chalk";
 import table from "text-table";
-import stripAnsi from "strip-ansi";
 import type { LintSummary } from "./summarize-lint-results";
 import { sanitizeTerminalText } from "./sanitize-terminal";
 
@@ -48,7 +48,7 @@ export const formatLintReport = (summary: LintSummary): string => {
         // text-table treats undefined like "" (default alignment).
         align: [undefined, "r", "l"],
         stringLength(value) {
-          return stripAnsi(value).length;
+          return stripVTControlCharacters(value).length;
         },
       }
     )

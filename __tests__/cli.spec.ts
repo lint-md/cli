@@ -1,4 +1,4 @@
-import stripAnsi from "strip-ansi";
+import { stripVTControlCharacters } from "util";
 
 describe("cli tests", () => {
   const originalArgv = process.argv;
@@ -331,7 +331,7 @@ describe("cli tests", () => {
 
     // chalk wraps each line of a multiline message in ANSI codes, so
     // compare against the stripped text.
-    expect(stripAnsi(String(mockError.mock.calls[0][0]))).toBe(
+    expect(stripVTControlCharacters(String(mockError.mock.calls[0][0]))).toBe(
       "[lint-md] The following options cannot be used with --stdin:\n--threads\n--max-file-size"
     );
     expect(runStdinLint).not.toHaveBeenCalled();
