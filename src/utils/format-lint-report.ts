@@ -1,3 +1,4 @@
+import { RULE_SEVERITY } from "@lint-md/core";
 import chalk from "chalk";
 import table from "text-table";
 import stripAnsi from "strip-ansi";
@@ -30,7 +31,9 @@ export const formatLintReport = (summary: LintSummary): string => {
     output += `${table(
       file.messages.map((message) => {
         const messageType =
-          message.severity === 2 ? chalk.red("error") : chalk.yellow("warning");
+          message.severity === RULE_SEVERITY.ERROR
+            ? chalk.red("error")
+            : chalk.yellow("warning");
 
         return [
           "",

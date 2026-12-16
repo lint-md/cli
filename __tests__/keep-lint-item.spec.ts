@@ -1,5 +1,5 @@
 import { keepLintItem } from "../src/utils/batch-lint";
-import { FixConvergence } from "@lint-md/core";
+import { FixConvergence, RULE_SEVERITY } from "@lint-md/core";
 import type { FixedResult } from "@lint-md/core";
 import type { BatchLintItem } from "../src/types";
 import { makeNotAppliedFix } from "./helpers/not-applied-fix";
@@ -47,7 +47,7 @@ describe("keepLintItem", () => {
               ruleId: "r",
               line: 1,
               column: 1,
-              severity: 2 as any,
+              severity: RULE_SEVERITY.ERROR,
             },
           ],
         })

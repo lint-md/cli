@@ -117,7 +117,10 @@ try {
   const originalFixableContent = readFileSync(fixableFile, "utf8");
   run(lintMd, [fixableFile, "--fix"]);
   const fixedContent = readFileSync(fixableFile, "utf8");
-  assert(fixedContent !== originalFixableContent, "--fix did not update the fixture");
+  assert(
+    fixedContent !== originalFixableContent,
+    "--fix did not update the fixture"
+  );
   run(lintMd, [fixableFile]);
 
   run(lintMd, [fixableMdxFile, "--fix", "--config", configFile]);

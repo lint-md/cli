@@ -84,7 +84,7 @@ describe("runStdinLint", () => {
           phase: "create",
         },
       ],
-    } as any);
+    } as unknown as ReturnType<typeof lintCore.lintMarkdown>);
     const stdout = jest.spyOn(console, "log").mockImplementation();
     const stderr = jest.spyOn(console, "error").mockImplementation();
     const exit = jest.spyOn(process, "exit").mockImplementation((() => {
@@ -139,7 +139,7 @@ describe("runStdinLint", () => {
           phase: "fix",
         },
       ],
-    } as any);
+    } as unknown as ReturnType<typeof lintCore.fixMarkdown>);
     const stdout = jest
       .spyOn(process.stdout, "write")
       .mockImplementation((() => true) as never);

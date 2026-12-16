@@ -81,7 +81,7 @@ export const validateConfigShape = (
     );
   }
 
-  return config as CLIConfig;
+  return config;
 };
 
 export const getLintConfig = (configFilePath?: string): Required<CLIConfig> => {

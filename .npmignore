@@ -8,7 +8,7 @@ node_modules/
 /src/
 
 .dockerignore
-.eslintrc.js
+eslint.config.mjs
 .gitignore
 Dockerfile
 tsconfig.json

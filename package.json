@@ -18,8 +18,11 @@
     "pretest": "npm run build",
     "build:cjs": "tsc -p tsconfig.json --target ESNext --outDir lib",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "format": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\"",
-    "lint": "npm run typecheck && prettier --check \"src/**/*.ts\" \"__tests__/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.mjs",
+    "format:check": "prettier --check \"src/**/*.ts\" \"__tests__/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.mjs",
+    "lint:eslint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint": "npm run typecheck && npm run lint:eslint && npm run format:check",
     "build": "rm -rf esm lib && npm run build:cjs",
     "clean": "rm -rf lib esm",
     "watch": "tsc -w",
@@ -66,15 +69,20 @@
     "text-table": "^0.2.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@mdx-js/mdx": "^3.1.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.9.3",
     "@types/text-table": "^0.2.5",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
     "jest": "^30.0.0",
-    "prettier": "^2.7.1",
+    "prettier": "^3.10.3",
     "ts-jest": "^29.4.7",
     "tsx": "^4.22.4",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
   },
   "overrides": {
     "@istanbuljs/load-nyc-config": {

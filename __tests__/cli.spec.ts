@@ -246,7 +246,7 @@ describe("cli tests", () => {
       runFileLint,
       runStdinLint,
     }));
-    const mockError = jest.spyOn(console, "error").mockImplementation();
+    jest.spyOn(console, "error").mockImplementation();
     const { runCli } = require("../src/lint-md");
 
     process.exitCode = undefined;

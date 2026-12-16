@@ -1,8 +1,7 @@
 import { sanitizeTerminalText } from "./sanitize-terminal";
 
 type FormattedCoreError =
-  | { handled: true; message: string }
-  | { handled: false };
+  { handled: true; message: string } | { handled: false };
 
 const UNKNOWN_RULE_PREFIX = "[lint-md] 未知规则 ";
 const UNKNOWN_RULE_SUFFIX =
