@@ -8,12 +8,16 @@ on:
       - "Dockerfile"
       - ".dockerignore"
       - "package.json"
+      - "tsconfig.json"
+      - "src/**"
       - ".github/workflows/docker.yml"
   pull_request:
     paths:
       - "Dockerfile"
       - ".dockerignore"
       - "package.json"
+      - "tsconfig.json"
+      - "src/**"
       - ".github/workflows/docker.yml"
   workflow_dispatch:
 
