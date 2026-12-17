@@ -21,6 +21,8 @@
 
 ## 安装
 
+需要 Node.js 22 或更高版本。
+
 ```bash
 npm i -D @lint-md/cli
 ```
@@ -180,6 +182,28 @@ console.log(result.fixedResult.result);
 它保留文档末尾的一个换行。
 空格和 Tab 组成的行也算空白行。
 代码块内部内容不受影响。
+
+### Core 2.7 新规则
+
+以下规则默认关闭。请在 `.lintmdrc` 中启用它们。
+
+```json
+{
+  "rules": {
+    "space-around-inline-code": 2,
+    "no-space-around-full-width-punctuation": 2
+  }
+}
+```
+
+`space-around-inline-code` 在行内代码与正文之间添加空格。
+`no-space-around-full-width-punctuation` 删除全角标点两侧的空格。
+例如，以下文本会修复为第二行：
+
+```text
+使用`foo`函数。你好 ， 世界 。
+使用 `foo` 函数。你好，世界。
+```
 
 ## 退出码约定
 

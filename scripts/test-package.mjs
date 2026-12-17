@@ -99,8 +99,24 @@ try {
   writeFileSync(cleanMdxFile, '# Hello\n\n<Card label="text" />\n', "utf8");
   writeFileSync(
     configFile,
-    JSON.stringify({ rules: { "space-around-alphabet": 2 } }),
+    JSON.stringify({
+      rules: {
+        "space-around-alphabet": 2,
+        "space-around-inline-code": 2,
+        "no-space-around-full-width-punctuation": 2,
+      },
+    }),
     "utf8"
+  );
+  const core27Input = "使用`foo`函数。你好 ， 世界 。\n";
+  const core27Output = run(
+    lintMd,
+    ["--stdin", "--fix", "--config", configFile],
+    { input: core27Input }
+  );
+  assert(
+    core27Output === "使用 `foo` 函数。你好，世界。\n",
+    "installed package did not apply Core 2.7 rules"
   );
   const originalMdxContent = [
     'export const title = "中文English";',

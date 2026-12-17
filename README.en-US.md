@@ -21,6 +21,8 @@ English | [简体中文](./README.md)
 
 ## Installation
 
+Requires Node.js 22 or newer.
+
 ```bash
 npm i -D @lint-md/cli
 ```
@@ -175,6 +177,27 @@ It removes blank lines at the document start.
 It keeps one final newline at the document end.
 Lines that contain only spaces or tabs are blank lines.
 Content inside code blocks remains unchanged.
+
+### Core 2.7 Rules
+
+These rules are disabled by default. Enable them in `.lintmdrc`.
+
+```json
+{
+  "rules": {
+    "space-around-inline-code": 2,
+    "no-space-around-full-width-punctuation": 2
+  }
+}
+```
+
+`space-around-inline-code` adds spaces between inline code and body text.
+`no-space-around-full-width-punctuation` removes spaces beside full-width punctuation.
+
+```text
+使用`foo`函数。你好 ， 世界 。
+使用 `foo` 函数。你好，世界。
+```
 
 ## Exit Codes
 
