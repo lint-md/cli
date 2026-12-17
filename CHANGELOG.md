@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.0.0](https://github.com/lint-md/cli/compare/v2.5.1...v3.0.0) (2026-12-17)
+
+### Breaking Changes
+
+- require Node.js 22 or newer. Node.js 20 users with `engine-strict` cannot install this version ([#229](https://github.com/lint-md/cli/pull/229))
+
+### Features
+
+- support Core 2.7.0 rules through `.lintmdrc` ([#229](https://github.com/lint-md/cli/pull/229))
+
+### Bug Fixes
+
+- keep development logs off stdout in `--stdin --fix` mode ([#222](https://github.com/lint-md/cli/pull/222))
+- read stdin asynchronously ([#228](https://github.com/lint-md/cli/pull/228))
+
+### Dependencies
+
+- require `@lint-md/core` `^2.7.0`. Core depends on `@lint-md/parser` `~0.6.0` ([#229](https://github.com/lint-md/cli/pull/229))
+- use Node.js `util.stripVTControlCharacters()` in place of `strip-ansi` ([#226](https://github.com/lint-md/cli/pull/226))
+
+### Tooling
+
+- use ESLint 10 and Prettier 3 ([#220](https://github.com/lint-md/cli/pull/220))
+- run Docker smoke tests after source and TypeScript configuration changes ([#224](https://github.com/lint-md/cli/pull/224))
+
 ## [2.5.1](https://github.com/lint-md/cli/compare/v2.5.0...v2.5.1) (2026-11-05)
 
 ### Bug Fixes
